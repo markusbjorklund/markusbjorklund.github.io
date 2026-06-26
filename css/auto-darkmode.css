@@ -5,7 +5,7 @@ body {
 }
 
 img {
-  filter: grayscale(0%);
+  filter: grayscale(0);
   /*opacity: 0.8;*/
 }
 
