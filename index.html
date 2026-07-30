@@ -6,37 +6,43 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Markus Bjorklund">
-  <link rel="stylesheet" href="css/auto-darkmode.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-  <script type='text/javascript' src='https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js'></script>
+  <link rel="stylesheet" href="css/min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
 </head>
 
 <body>
-  <div class="w3-container w3-content w3-center w3-padding-32">
-    <h1 class="w3-jumbo">Hello. I am Markus.</h1>
-    <img width="200" class="w3-circle" src="https://s.gravatar.com/avatar/b4f90602a82a214c542271c9eff09ada?s=460" />
-    <p>I am <span id="age"></span> years old and live in Jakobstad. I enjoy spending time at my off-grid cabin in Maxmo,
-      watching movies, listening to vinyl, working out, and automating my home.
+  <main class="container">
+    <img class="avatar" src="https://s.gravatar.com/avatar/b4f90602a82a214c542271c9eff09ada?s=460"
+      alt="Markus Björklund">
+    <h1>Hello, I'm Markus.</h1>
+    <p class="bio">
+      I am <span id="age"></span> years old and live in Jakobstad. I enjoy spending time at my off-grid cabin in Maxmo,
+      watching movies, listening to music, working out, and automating my home.
     </p>
-  </div>
-  <div class="w3-container w3-center w3-opacity w3-xxlarge">
-    <!--
-    <a href="https://markusbjorklund.com/cv/" title="Markus cv"><i class="fa fa-plus-circle w3-hover-opacity"></i></a>
-    -->
-    <a href="https://www.instagram.com/markus__bjorklund/" title="Markus Instagram"><i
-        class="fa fa-instagram w3-hover-opacity"></i></a>
-    <a href="https://github.com/markusbjorklund" title="Markus GitHub"><i class="fa fa-github w3-hover-opacity"></i></a>
-    <a href="https://www.linkedin.com/in/markus-bjorklund/" title="Markus LinkedIn"><i
-        class="fa fa-linkedin w3-hover-opacity"></i></a>
+    <div class="socials">
+      <a href="https://www.instagram.com/markus__bjorklund/" title="Instagram"><i
+          class="fa-brands fa-instagram"></i></a>
+      <a href="https://github.com/markusbjorklund" title="GitHub"><i class="fa-brands fa-github"></i></a>
+      <a href="https://markusbjorklund.com/cv/" title="CV"><i class="fa-solid fa-address-card"></i></a>
+      <a href="https://www.linkedin.com/in/markus-bjorklund/" title="LinkedIn"><i
+          class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </main>
 
-    <p class="w3-tiny w3-tooltip w3-opacity"><i class="fa fa-heart"></i> <span class="w3-text">powered by <a
-          href="https://www.w3schools.com/w3css/default.asp" target="_blank">w3.css</a> | hosted on <a
-          href="https://pages.github.com/" target="_blank">github</a> | protected by <a
-          href="https://www.cloudflare.com/" target="_blank">cloudflare</a> | made on a <a
-          href="https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m1-8-core-7-core-gpu-13-retina-display-2020-specs.html"
-          target="_blank">Mac</a></span></p>
-  </div>
-  <script type="text/javascript" src="js/markusbjorklunddotcom.js"></script>
+  <footer>
+    <p>Hosted on <a href="https://pages.github.com/" target="_blank">GitHub</a> | Protected by <a
+        href="https://www.cloudflare.com/" target="_blank">Cloudflare</a> | Made on a <a
+        href="https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m1-8-core-7-core-gpu-13-retina-display-2020-specs.html"
+        target="_blank">Mac</a></p>
+  </footer>
+
+  <script src="js/markusbjorklunddotcom.js"></script>
   <script>document.getElementById("age").innerHTML = getAge("1978/01/13");</script>
 </body>
 
