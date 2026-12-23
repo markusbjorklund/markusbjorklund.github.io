@@ -117,10 +117,6 @@
           setTimeout(show, fadeTime);
         }
 
-        // Visitors who prefer reduced motion only see the English greeting
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-          current = greetings.length - 1;
-        }
         show();
       })();
     </script>
