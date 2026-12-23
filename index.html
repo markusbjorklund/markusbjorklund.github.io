@@ -6,6 +6,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="author" content="Markus Bjorklund">
+  <meta name="description" content="Tech, coding and home automation from Jakobstad, Finland.">
+
+  <!-- Preview when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://markusbjorklund.com/">
+  <meta property="og:title" content="Markus Björklund">
+  <meta property="og:description" content="Tech, coding and home automation from Jakobstad, Finland.">
+  <meta property="og:image" content="https://s.gravatar.com/avatar/b4f90602a82a214c542271c9eff09ada?s=800">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Browser tab and home screen icons -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
   <link rel="stylesheet" href="css/min.css"> 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -13,28 +27,119 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;1,400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Same blue as in the apps */
+    :root { --link: #0a7aff; }
+    @media (prefers-color-scheme: dark) { :root { --link: #4da3ff; } }
+
+    /* Icon links with a small label underneath */
+    .socials { gap: 0; }
+    .socials a {
+      flex: 0 1 4.75rem; /* same width for all, so the icons are evenly spaced */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+    .socials span { font-size: 0.75rem; color: var(--link); }
+    .socials i { transition: color 0.2s ease; }
+    .socials a:hover { opacity: 1; }
+    @media (hover: hover) { .socials a:hover i { color: var(--link); } }
+    .socials a:focus-visible i { color: var(--link); }
+
+    /* Easter egg: the profile picture is a light switch */
+    body { transition: background-color 0.4s ease, color 0.4s ease; }
+    .avatar {
+      transition: filter 0.4s ease, transform 0.15s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .avatar:active { transform: scale(0.96); }
+    #fuse {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: #000;
+      color: #e6e4df;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+    #fuse[hidden] { display: none; }
+  </style>
 </head>
 
 <body>
   <main class="container">
     <img class="avatar" src="https://s.gravatar.com/avatar/b4f90602a82a214c542271c9eff09ada?s=460"
       alt="Markus Björklund">
-    <h1>Hello, I'm Markus.</h1>
+    <h1 id="greeting" style="font-size: clamp(1.25rem, calc((100vw - 3rem) / 12.4), 2.5rem); transition: opacity 0.4s ease;">Hello, I'm Markus.</h1>
+    <script>
+      (function () {
+        const showTime = 2000; // how long each language is shown (ms)
+        const fadeTime = 400;  // should match the transition time on the h1 (ms)
+        // Greetings by the visitor's local time: Swedish, Finnish, English (the last one stays)
+        const morning = ["God morgon, jag är Markus.", "Huomenta, olen Markus.", "Good morning, I'm Markus."];
+        const day = ["Hej, jag är Markus.", "Moi, olen Markus.", "Hello, I'm Markus."];
+        const evening = ["God kväll, jag är Markus.", "Hyvää iltaa, olen Markus.", "Good evening, I'm Markus."];
+        const night = ["Vaken än? Jag är Markus.", "Vielä hereillä? Olen Markus.", "Still up? I'm Markus."];
+
+        const hour = new Date().getHours();
+        let greetings = night;                            // 23-05
+        if (hour >= 5 && hour < 10) greetings = morning;  // 05-10
+        else if (hour >= 10 && hour < 17) greetings = day; // 10-17
+        else if (hour >= 17 && hour < 23) greetings = evening; // 17-23
+
+        const languages = ["sv", "fi", "en"];
+        const heading = document.getElementById("greeting");
+        let current = 0;
+
+        function show() {
+          heading.lang = languages[current];
+          heading.textContent = greetings[current];
+          heading.style.opacity = 1;
+          if (current < greetings.length - 1) {
+            setTimeout(next, showTime);
+          }
+        }
+
+        function next() {
+          heading.style.opacity = 0;
+          current++;
+          setTimeout(show, fadeTime);
+        }
+
+        // Visitors who prefer reduced motion only see the English greeting
+        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          current = greetings.length - 1;
+        }
+        show();
+      })();
+    </script>
     <p class="bio">
-      I am <span id="age"></span> years old and live in Jakobstad. I enjoy spending time at my waterside cabin in Maxmo,
-      watching movies, listening to music, working out, and automating my home.
+      I am <span id="age"></span> years old, live in Jakobstad, and have a soft spot for tech and coding. If something
+      at home can be automated, I'll probably try. To unplug, I head to my waterside cabin in Maxmo, put on some music or
+      a movie, or get a workout in.
     </p>
     <div class="socials">
-      <a href="https://www.instagram.com/markus__bjorklund/" title="Instagram"><i
-          class="fa-brands fa-instagram"></i></a>
-      <a href="https://github.com/markusbjorklund" title="GitHub"><i class="fa-brands fa-github"></i></a>
-      <a href="https://markusbjorklund.com/cv/" title="CV"><i class="fa-solid fa-address-card"></i></a>
-      <a href="https://www.linkedin.com/in/markus-bjorklund/" title="LinkedIn"><i
-          class="fa-brands fa-linkedin-in"></i></a>
+      <a href="https://markusbjorklund.com/apps"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Apps</span></a>
+      <a href="https://markusbjorklund.com/cv/"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>CV</span></a>
+      <a href="https://github.com/markusbjorklund"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+      <a href="https://www.linkedin.com/in/markus-bjorklund/"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+      <a href="https://www.instagram.com/markus__bjorklund/"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a>
     </div>
   </main>
 
   <footer>
+    <p>&copy; <span id="year">2026</span> Markus Björklund</p>
     <p>Hosted on <a href="https://pages.github.com/" target="_blank">GitHub</a> | Protected by <a
         href="https://www.cloudflare.com/" target="_blank">Cloudflare</a> | Made on a <a
         href="https://everymac.com/systems/apple/macbook-air/specs/macbook-air-m1-8-core-7-core-gpu-13-retina-display-2020-specs.html"
@@ -44,6 +149,53 @@
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
   <script src="js/markusbjorklunddotcom.js"></script>
   <script>document.getElementById("age").innerHTML = getAge("1978/01/13");</script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+  <div id="fuse" role="status" hidden></div>
+  <script>
+    // Easter egg: click the profile picture to switch the lights on and off.
+    // Five quick clicks blow the fuse.
+    (function () {
+      const themes = {
+        light: { "--bg": "#fbf9f6", "--text": "#222222", "--text-muted": "#666666", "--border": "#e2ded8", "--card-bg": "#ffffff", "--link": "#0a7aff" },
+        dark: { "--bg": "#151617", "--text": "#e6e4df", "--text-muted": "#99968f", "--border": "#2a2927", "--card-bg": "#1c1b1a", "--link": "#4da3ff" }
+      };
+      const avatar = document.querySelector(".avatar");
+      const fuse = document.getElementById("fuse");
+      let dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      let clicks = 0;
+      let timer;
+
+      function setLights(isDark) {
+        dark = isDark;
+        const theme = themes[dark ? "dark" : "light"];
+        for (const name in theme) {
+          document.documentElement.style.setProperty(name, theme[name]);
+        }
+        avatar.style.filter = dark ? "grayscale(100%)" : "none";
+      }
+
+      function blowFuse() {
+        fuse.textContent = "";
+        fuse.hidden = false;
+        setTimeout(function () { fuse.textContent = "Oops. You blew a fuse."; }, 700);
+        setTimeout(function () { fuse.textContent = "Rebooting the house…"; }, 2700);
+        setTimeout(function () { fuse.hidden = true; setLights(false); }, 4500);
+      }
+
+      avatar.addEventListener("click", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { clicks = 0; }, 1000);
+        clicks++;
+        if (clicks === 5) {
+          clicks = 0;
+          blowFuse();
+        } else {
+          setLights(!dark);
+        }
+      });
+    })();
+  </script>
 </body>
 
 </html>
