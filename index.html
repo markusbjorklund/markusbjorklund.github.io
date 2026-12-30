@@ -28,9 +28,27 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    /* Same blue as in the apps */
-    :root { --link: #0a7aff; }
-    @media (prefers-color-scheme: dark) { :root { --link: #4da3ff; } }
+    /* Light in the cabin windows, only in dark mode */
+    :root { --window: transparent; }
+    @media (prefers-color-scheme: dark) { :root { --window: #ffc766; } }
+
+    /* Slightly heavier text, easier to read */
+    .bio { font-weight: 400; }
+
+    /* The cabin stands on the footer line. Its windows light up in dark mode */
+    .cabin {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 1.2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .cabin .window { fill: var(--window); transition: fill 0.4s ease; }
+    .cabin .solid { fill: var(--bg); transition: fill 0.4s ease; }
 
     /* Icon links with a small label underneath */
     .socials { gap: 0; }
@@ -43,11 +61,10 @@
       line-height: 1.2;
       text-decoration: none;
     }
-    .socials span { font-size: 0.75rem; color: var(--link); }
-    .socials i { transition: color 0.2s ease; }
+    .socials span { font-size: 0.75rem; color: var(--text-muted); transition: color 0.2s ease; }
     .socials a:hover { opacity: 1; }
-    @media (hover: hover) { .socials a:hover i { color: var(--link); } }
-    .socials a:focus-visible i { color: var(--link); }
+    @media (hover: hover) { .socials a:hover span { color: var(--text); } }
+    .socials a:focus-visible span { color: var(--text); }
 
     /* Easter egg: the profile picture is a light switch */
     body { transition: background-color 0.4s ease, color 0.4s ease; }
@@ -129,14 +146,35 @@
       <a href="https://markusbjorklund.com/apps"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Apps</span></a>
       <a href="https://github.com/markusbjorklund"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
       <a href="https://www.linkedin.com/in/markus-bjorklund/"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+      <a href="https://markusbjorklund.com/cv/"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>CV</span></a>
       <a href="https://www.instagram.com/markus__bjorklund/"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a>
     </div>
   </main>
 
+  <svg class="cabin" viewBox="0 0 540 120" aria-hidden="true">
+    <!-- Trees, reeds and the rock -->
+    <path class="solid" d="M272 119V111.2M272 22L261.3 51.1H267.1L256.5 80.2H264.2L252.6 111.2H291.4L279.8 80.2H287.5L276.9 51.1H282.7Z"/>
+    <path class="solid" d="M522 119V112.2M522 34L512.6 59.5H517.8L508.4 85.0H515.2L505.0 112.2H539.0L528.8 85.0H535.6L526.2 59.5H531.4Z"/>
+    <path class="solid" d="M482.5 119V36M485.5 119V36M482.5 104h2M485.5 92h-2M482.5 82h2M481 62c-9 0-10-9-6-14-5-6-3-14 2-16-1-9 3-17 7-18 4 1 8 9 7 18 5 2 7 10 2 16 4 5 3 14-6 14"/>
+    <path class="solid" d="M500.5 119V56M503.5 119V56M500.5 104h2M503.5 92h-2M500.5 82h2M499 82c-9 0-10-9-6-14-5-6-3-14 2-16-1-9 3-17 7-18 4 1 8 9 7 18 5 2 7 10 2 16 4 5 3 14-6 14"/>
+    <path d="M214 119Q215 113 220 97M220 97q3 3 1 9M221 119Q222 102 229 86M229 86q3 3 1 9M228 119Q229 108 235 92M235 92q3 3 1 9M235 119Q236 98 244 82M244 82q3 3 1 9M242 119Q243 110 249 94M249 94q3 3 1 9"/>
+    <path d="M462 119c1-8 5-12 10-12 4 0 7 5 9 12"/>
+    <!-- Roof, chimneys and walls -->
+    <path d="M289 60l8-14h156l10 14v4H289zM289 60h174M369 46V36h5v10M381 46V38h5v8"/>
+    <path d="M299 64v41M449 64v41"/>
+    <!-- Window and lantern, lit in dark mode -->
+    <path class="window" d="M311 71h40v20h-40zM357 76h4v7h-4z"/>
+    <!-- Doors -->
+    <path d="M368 105V71h22v34M408 105V71h22v34M372 89h3M412 89h3"/>
+    <!-- Terrace with steps -->
+    <path d="M296 105h162v4H296zM302 109v10M402 109v10M452 109v10M340 109v10M364 109v10M340 114h24"/>
+    <!-- Two chairs, a table and the grill -->
+    <path class="solid" d="M308 91c5-3 13 3 13 9-6 2-14-3-13-9zM354 91c-5-3-13 3-13 9 6 2 14-3 13-9z"/>
+    <path d="M313 100l-2 5M319 100l2 5M343 100l-2 5M349 100l2 5M327 98h8M331 98v7M435 92h10c0 4-2 6-5 6s-5-2-5-6zM437 97l-2 8M443 97l2 8"/>
+  </svg>
+
   <footer>
     <p>&copy; <span id="year">2026</span> Markus Björklund</p>
-    <p>Hosted on <a href="https://pages.github.com/" target="_blank">GitHub</a> | Protected by <a
-        href="https://www.cloudflare.com/" target="_blank">Cloudflare</a></p>
   </footer>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
@@ -150,8 +188,8 @@
     // Five quick clicks blow the fuse.
     (function () {
       const themes = {
-        light: { "--bg": "#fbf9f6", "--text": "#222222", "--text-muted": "#666666", "--border": "#e2ded8", "--card-bg": "#ffffff", "--link": "#0a7aff" },
-        dark: { "--bg": "#151617", "--text": "#e6e4df", "--text-muted": "#99968f", "--border": "#2a2927", "--card-bg": "#1c1b1a", "--link": "#4da3ff" }
+        light: { "--bg": "#fbf9f6", "--text": "#222222", "--text-muted": "#666666", "--border": "#e2ded8", "--card-bg": "#ffffff", "--window": "transparent" },
+        dark: { "--bg": "#151617", "--text": "#e6e4df", "--text-muted": "#99968f", "--border": "#2a2927", "--card-bg": "#1c1b1a", "--window": "#ffc766" }
       };
       const avatar = document.querySelector(".avatar");
       const fuse = document.getElementById("fuse");
@@ -173,7 +211,7 @@
         fuse.hidden = false;
         setTimeout(function () { fuse.textContent = "Oops. You blew a fuse."; }, 700);
         setTimeout(function () { fuse.textContent = "Rebooting the house…"; }, 2700);
-        setTimeout(function () { fuse.hidden = true; setLights(false); }, 4500);
+        setTimeout(function () { fuse.hidden = true; setLights(dark); }, 4500);
       }
 
       avatar.addEventListener("click", function () {
