@@ -253,6 +253,145 @@ footer {
   text-align: center;
 }
 
+/* The year is a hidden button that opens the page from 2007 */
+#year {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+/* ---------- The page from 2007 ---------- */
+
+/* Colours and sizes from the original stylesheet, so no dark mode here */
+#page2007 {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  border: 0;
+  padding: 0 0 20px;
+  background: #e8b36d;
+  color: #666666;
+  font: 12px/normal Verdana, Arial, sans-serif;
+}
+
+/* Today's style, so nobody takes it for a part of the old page */
+.time-bar {
+  position: sticky;
+  top: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 20px;
+  padding: 10px 16px;
+  background: #151617;
+  color: #e6e4df;
+  font: 14px/1.5 'Inter', sans-serif;
+}
+
+.time-bar strong {
+  font-weight: 500;
+}
+
+.time-bar a {
+  color: inherit;
+}
+
+.time-bar button {
+  border: 1px solid #99968f;
+  border-radius: 999px;
+  padding: 6px 14px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.time-bar button:hover {
+  background: #2a2927;
+}
+
+.old-page {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 80px 20px 0;
+}
+
+/* The commas and spaces are larger than the words, just like in 2007 */
+.old-words {
+  font: 40px/normal 'Times New Roman', Times, serif;
+  text-align: justify;
+}
+
+.old-page a {
+  color: #1177b4;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: 28px;
+  text-decoration: none;
+}
+
+.old-page a:hover,
+.old-words a:focus-visible {
+  color: #1599e5;
+  outline: none;
+  text-decoration: underline;
+}
+
+.old-links {
+  padding-top: 15px;
+  text-align: right;
+}
+
+.old-links a,
+.old-links a:hover {
+  color: #518c15;
+  font-family: Verdana, Arial, sans-serif;
+  font-size: 10px;
+}
+
+#tip {
+  box-sizing: content-box;
+  position: fixed;
+  width: 180px;
+  max-width: calc(100vw - 34px);
+  border: 2px solid #6dbe1c;
+  padding: 10px;
+  background: #b8e488;
+  color: #4b7744;
+  font-size: 14px;
+  text-align: left;
+  pointer-events: none;
+}
+
+@media (max-width: 600px) {
+  .time-bar {
+    justify-content: space-between;
+    font-size: 13px;
+  }
+
+  .old-page {
+    padding: 24px 16px 0;
+  }
+
+  .old-words {
+    font-size: 30px;
+    text-align: left;
+  }
+
+  .old-words a {
+    font-size: 22px;
+  }
+
+  .old-links a,
+  .old-links a:hover {
+    font-size: 12px;
+  }
+}
+
 /* ---------- Blown fuse ---------- */
 
 #fuse {

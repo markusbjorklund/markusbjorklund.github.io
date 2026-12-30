@@ -147,6 +147,79 @@
   });
 })();
 
+// ---------- The page from 2007 ----------
+
+// Easter egg: click the year in the footer to travel back to 2007
+(function () {
+  const year = document.getElementById("year");
+  const page = document.getElementById("page2007");
+  const thisYear = new Date().getFullYear();
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  let travelling = false;
+
+  year.addEventListener("click", function () {
+    if (travelling) return;
+    travelling = true;
+    let shown = calm.matches ? 2007 : thisYear;
+
+    (function tick() {
+      year.textContent = shown;
+      if (shown > 2007) {
+        shown--;
+        setTimeout(tick, 45);
+      } else {
+        setTimeout(function () { page.showModal(); page.focus(); page.scrollTop = 0; }, 350);
+      }
+    })();
+  });
+
+  document.getElementById("back").addEventListener("click", function () { page.close(); });
+
+  // Also runs when the page is closed with Esc
+  page.addEventListener("close", function () {
+    hideTip();
+    year.textContent = thisYear;
+    travelling = false;
+  });
+
+  // The words show a text that follows the mouse, or sits by the word on touch screens
+  const tip = document.getElementById("tip");
+
+  function showTip(word, x, y) {
+    tip.textContent = word.dataset.tip;
+    tip.style.width = word.dataset.width ? word.dataset.width + "px" : "";
+    tip.hidden = false;
+    const maxLeft = window.innerWidth - tip.offsetWidth - 5;
+    const below = y + 20;
+    const fits = below + tip.offsetHeight < window.innerHeight;
+    tip.style.left = Math.max(5, Math.min(x - 60, maxLeft)) + "px";
+    tip.style.top = (fits ? below : y - tip.offsetHeight - 20) + "px";
+  }
+
+  function hideTip() { tip.hidden = true; }
+
+  function showByWord(word) {
+    const box = word.getClientRects()[0];
+    showTip(word, box.left + 60, box.bottom - 14);
+  }
+
+  page.querySelectorAll("[data-tip]").forEach(function (word) {
+    word.addEventListener("pointermove", function (e) {
+      if (e.pointerType === "mouse") showTip(word, e.clientX, e.clientY);
+    });
+    word.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideTip(); });
+    word.addEventListener("focus", function () { if (word.matches(":focus-visible")) showByWord(word); });
+    word.addEventListener("blur", hideTip);
+    word.addEventListener("click", function (e) {
+      e.preventDefault();
+      if (e.pointerType !== "mouse") showByWord(word);
+    });
+  });
+
+  page.addEventListener("click", function (e) { if (!e.target.closest("[data-tip]")) hideTip(); });
+  page.addEventListener("scroll", hideTip);
+})();
+
 // ---------- Tab title ----------
 
 // The title shrugs while the visitor is on another tab
