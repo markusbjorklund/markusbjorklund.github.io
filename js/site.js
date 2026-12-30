@@ -154,24 +154,38 @@
   const year = document.getElementById("year");
   const page = document.getElementById("page2007");
   const thisYear = new Date().getFullYear();
-  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const countdown = document.getElementById("countdown");
+  const touch = window.matchMedia("(pointer: coarse)");
   let travelling = false;
 
   year.addEventListener("click", function () {
     if (travelling) return;
     travelling = true;
-    let shown = calm.matches ? 2007 : thisYear;
+    let shown = thisYear;
+
+    // On touch screens the finger covers the small year, so count on the whole screen
+    countdown.hidden = !touch.matches;
 
     (function tick() {
       year.textContent = shown;
+      countdown.textContent = shown;
       if (shown > 2007) {
         shown--;
-        setTimeout(tick, 45);
+        setTimeout(tick, touch.matches ? 70 : 45);
       } else {
-        setTimeout(function () { page.showModal(); page.focus(); page.scrollTop = 0; }, 350);
+        setTimeout(arrive, touch.matches ? 600 : 350);
       }
     })();
   });
+
+  function arrive() {
+    page.showModal();
+    page.focus();
+    page.scrollTop = 0;
+    countdown.hidden = true;
+    // Show the first text by itself, so it is clear that the words can be tapped
+    if (touch.matches) setTimeout(function () { if (page.open && !current) showAtWord(words[0]); }, 700);
+  }
 
   document.getElementById("back").addEventListener("click", function () { page.close(); });
 
@@ -182,41 +196,61 @@
     travelling = false;
   });
 
-  // The words show a text that follows the mouse, or sits by the word on touch screens
+  // The words show a text that follows the mouse. On touch screens, tap a word:
+  // the text then sits above it, where the finger does not cover it.
   const tip = document.getElementById("tip");
+  const bar = page.querySelector(".time-bar");
+  const words = page.querySelectorAll("[data-tip]");
+  let current = null;
 
-  function showTip(word, x, y) {
+  function openTip(word) {
+    if (current) current.classList.remove("active");
+    current = word;
+    word.classList.add("active");
     tip.textContent = word.dataset.tip;
     tip.style.width = word.dataset.width ? word.dataset.width + "px" : "";
     tip.hidden = false;
-    const maxLeft = window.innerWidth - tip.offsetWidth - 5;
-    const below = y + 20;
-    const fits = below + tip.offsetHeight < window.innerHeight;
-    tip.style.left = Math.max(5, Math.min(x - 60, maxLeft)) + "px";
-    tip.style.top = (fits ? below : y - tip.offsetHeight - 20) + "px";
   }
 
-  function hideTip() { tip.hidden = true; }
+  function placeTip(left, above, below, preferAbove) {
+    const top = bar.getBoundingClientRect().bottom + 5;
+    const topIfAbove = above - tip.offsetHeight;
+    const fitsAbove = topIfAbove >= top;
+    const fitsBelow = below + tip.offsetHeight <= window.innerHeight - 5;
+    const useAbove = preferAbove ? fitsAbove : fitsAbove && !fitsBelow;
+    tip.style.left = Math.max(5, Math.min(left, window.innerWidth - tip.offsetWidth - 5)) + "px";
+    tip.style.top = (useAbove ? topIfAbove : below) + "px";
+  }
 
-  function showByWord(word) {
+  function hideTip() {
+    tip.hidden = true;
+    if (current) current.classList.remove("active");
+    current = null;
+  }
+
+  function showAtWord(word) {
     const box = word.getClientRects()[0];
-    showTip(word, box.left + 60, box.bottom - 14);
+    openTip(word);
+    placeTip(box.left, box.top - 6, box.bottom + 6, true);
   }
 
-  page.querySelectorAll("[data-tip]").forEach(function (word) {
+  words.forEach(function (word) {
     word.addEventListener("pointermove", function (e) {
-      if (e.pointerType === "mouse") showTip(word, e.clientX, e.clientY);
+      if (e.pointerType !== "mouse") return;
+      openTip(word);
+      placeTip(e.clientX - 60, e.clientY - 20, e.clientY + 20, false);
     });
     word.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") hideTip(); });
-    word.addEventListener("focus", function () { if (word.matches(":focus-visible")) showByWord(word); });
+    word.addEventListener("focus", function () { if (word.matches(":focus-visible")) showAtWord(word); });
     word.addEventListener("blur", hideTip);
-    word.addEventListener("click", function (e) {
-      e.preventDefault();
-      if (e.pointerType !== "mouse") showByWord(word);
-    });
   });
 
-  page.addEventListener("click", function (e) { if (!e.target.closest("[data-tip]")) hideTip(); });
+  page.addEventListener("click", function (e) {
+    const word = e.target.closest("[data-tip]");
+    if (!word) return hideTip();
+    e.preventDefault();
+    if (touch.matches) showAtWord(word);
+  });
   page.addEventListener("scroll", hideTip);
 })();
 

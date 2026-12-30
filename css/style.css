@@ -315,6 +315,20 @@ footer {
   background: #2a2927;
 }
 
+.touch-hint {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .touch-hint {
+    display: inline;
+  }
+
+  .old-words a {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
 .old-page {
   max-width: 700px;
   margin: 0 auto;
@@ -335,6 +349,7 @@ footer {
 }
 
 .old-page a:hover,
+.old-words a.active,
 .old-words a:focus-visible {
   color: #1599e5;
   outline: none;
@@ -392,9 +407,10 @@ footer {
   }
 }
 
-/* ---------- Blown fuse ---------- */
+/* ---------- Full screen messages: blown fuse and countdown to 2007 ---------- */
 
-#fuse {
+#fuse,
+#countdown {
   position: fixed;
   inset: 0;
   z-index: 10;
@@ -409,7 +425,13 @@ footer {
   text-align: center;
 }
 
-#fuse[hidden] {
+#countdown {
+  font-size: 6rem;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#fuse[hidden],
+#countdown[hidden] {
   display: none;
 }
 
