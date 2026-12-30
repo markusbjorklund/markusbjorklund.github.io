@@ -328,6 +328,30 @@
       } catch (e) { /* storage is blocked, keep the cabin */ }
       show(current);
     })();
+
+    // Easter egg: the clock in the workout drawing shows the visitor's own time
+    (function () {
+      // Each digit is drawn with the segments of a digital display, 6 wide and 12 high
+      const segments = { a: "0 0h6", b: "6 0v6", c: "6 6v6", d: "0 12h6", e: "0 6v6", f: "0 0v6", g: "0 6h6" };
+      const digits = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
+      const positions = [474, 483, 499, 508];
+      const clock = document.getElementById("clock");
+
+      function draw() {
+        const now = new Date();
+        const time = String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0");
+        let path = "M494 50v.5M494 56v.5"; // the colon
+        for (let i = 0; i < 4; i++) {
+          for (const name of digits[time[i]]) {
+            path += "M" + positions[i] + " 47m" + segments[name];
+          }
+        }
+        clock.setAttribute("d", path);
+      }
+
+      draw();
+      setInterval(draw, 1000);
+    })();
   </script>
 
   <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
