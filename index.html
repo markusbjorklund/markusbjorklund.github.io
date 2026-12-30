@@ -20,175 +20,44 @@
   <link rel="icon" type="image/png" href="favicon.png">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
-  <link rel="stylesheet" href="css/min.css"> 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;1,400&display=swap"
-    rel="stylesheet">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-  <style>
-    /* Light in the drawings, only in dark mode */
-    :root { --lit: transparent; --on-lit: #666666; --night: 0; }
-    @media (prefers-color-scheme: dark) { :root { --lit: #ffc766; --on-lit: #151617; --night: 1; } }
-
-    /* Slightly heavier text, easier to read */
-    .bio { font-weight: 400; }
-
-    /* A small drawing stands on the footer line. Something in it lights up in dark mode */
-    .scene {
-      display: block;
-      width: 100%;
-      max-width: 540px;
-      height: auto;
-      fill: none;
-      stroke: var(--text-muted);
-      stroke-width: 1.2;
-      stroke-linejoin: round;
-      stroke-linecap: round;
-    }
-    .scene[hidden] { display: none; }
-    .scene .lit { fill: var(--lit); transition: fill 0.4s ease; }
-    .scene .day { opacity: calc(1 - var(--night)); transition: opacity 0.4s ease; }
-    .scene .night { opacity: var(--night); transition: opacity 0.4s ease; }
-    .scene text { fill: var(--on-lit); stroke: none; font: 500 13px 'Inter', sans-serif; }
-    .scene .on-lit { stroke: var(--on-lit); }
-    .scene .beam { fill: var(--lit); fill-opacity: 0.14; stroke-opacity: 0.4; transition: fill 0.4s ease; }
-    .scene .solid { fill: var(--bg); transition: fill 0.4s ease; }
-
-    /* Icon links with a small label underneath */
-    .socials { gap: 0; }
-    .socials a {
-      flex: 0 1 4.75rem; /* same width for all, so the icons are evenly spaced */
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 0.4rem;
-      line-height: 1.2;
-      text-decoration: none;
-    }
-    .socials span { font-size: 0.75rem; color: var(--text-muted); transition: color 0.2s ease; }
-    .socials a:hover { opacity: 1; }
-    @media (hover: hover) { .socials a:hover span { color: var(--text); } }
-    .socials a:focus-visible span { color: var(--text); }
-
-    /* Keep the drawing and footer close to the icons, on all screens.
-       svh is the height that is visible when the browser's toolbars are showing */
-    body { min-height: 100svh; justify-content: center; }
-    .container { margin: 0 auto; }
-    .socials { margin-bottom: 2rem; }
-    footer { padding-top: 1rem; }
-    /* On phones: start at the top instead of in the middle */
-    @media (max-width: 600px) {
-      body { justify-content: flex-start; padding-top: 2rem; }
-      .container .avatar { width: 112px; height: 112px; }
-      .socials { margin-bottom: 1.75rem; }
-    }
-
-    /* Dots under the drawing: one for each scene, the current one is darker */
-    .dots { display: flex; justify-content: center; }
-    .dots button { width: 20px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
-    .dots button::before {
-      content: "";
-      display: block;
-      width: 4px;
-      height: 4px;
-      margin: auto;
-      border-radius: 50%;
-      background: var(--text-muted);
-      opacity: 0.35;
-      transition: opacity 0.2s ease;
-    }
-    .dots button[aria-current]::before { opacity: 1; }
-    .dots button:focus-visible { outline: 2px solid var(--text); }
-    footer { padding-top: 0.25rem; }
-    @media (max-width: 600px) { body { padding-bottom: 1rem; } }
-
-    /* Easter egg: the profile picture is a light switch */
-    body { transition: background-color 0.4s ease, color 0.4s ease; }
-    .avatar {
-      width: 128px;
-      height: 128px;
-      margin-bottom: 1.5rem;
-      transition: filter 0.4s ease, transform 0.15s ease;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-    .avatar:active { transform: scale(0.96); }
-    #fuse {
-      position: fixed;
-      inset: 0;
-      z-index: 10;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      background: #000;
-      color: #e6e4df;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      text-align: center;
-    }
-    #fuse[hidden] { display: none; }
-  </style>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Playfair+Display:wght@500&display=swap">
+  <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
   <main class="container">
     <img class="avatar" src="https://s.gravatar.com/avatar/b4f90602a82a214c542271c9eff09ada?s=460"
       alt="Markus Björklund">
-    <h1 id="greeting" style="font-size: clamp(1.25rem, calc((100vw - 3rem) / 12.4), 2.5rem); transition: opacity 0.4s ease;">Hello, I'm Markus.</h1>
-    <script>
-      (function () {
-        const showTime = 2000; // how long each language is shown (ms)
-        const fadeTime = 400;  // should match the transition time on the h1 (ms)
-        // Greetings by the visitor's local time: Swedish, Finnish, English (the last one stays)
-        const morning = ["God morgon, jag är Markus.", "Huomenta, olen Markus.", "Good morning, I'm Markus."];
-        const day = ["Hej, jag är Markus.", "Moi, olen Markus.", "Hello, I'm Markus."];
-        const evening = ["God kväll, jag är Markus.", "Hyvää iltaa, olen Markus.", "Good evening, I'm Markus."];
-        const night = ["Vaken än? Jag är Markus.", "Vielä hereillä? Olen Markus.", "Still up? I'm Markus."];
-
-        const hour = new Date().getHours();
-        let greetings = night;                            // 23-05
-        if (hour >= 5 && hour < 10) greetings = morning;  // 05-10
-        else if (hour >= 10 && hour < 17) greetings = day; // 10-17
-        else if (hour >= 17 && hour < 23) greetings = evening; // 17-23
-
-        const languages = ["sv", "fi", "en"];
-        const heading = document.getElementById("greeting");
-        let current = 0;
-
-        function show() {
-          heading.lang = languages[current];
-          heading.textContent = greetings[current];
-          heading.style.opacity = 1;
-          if (current < greetings.length - 1) {
-            setTimeout(next, showTime);
-          }
-        }
-
-        function next() {
-          heading.style.opacity = 0;
-          current++;
-          setTimeout(show, fadeTime);
-        }
-
-        show();
-      })();
-    </script>
+    <h1 id="greeting">Hello, I'm Markus.</h1>
     <p class="bio">
       I am <span id="age"></span> years old, live in Jakobstad, and have a soft spot for tech and coding. If something
       at home can be automated, I'll probably try. To unplug, I head to my waterside cabin in Maxmo, put on some music or
       a movie, or get a workout in.
     </p>
+    <!-- Icons: Font Awesome Free 6.5.1, fontawesome.com, CC BY 4.0 -->
     <div class="socials">
-      <a href="https://markusbjorklund.com/apps"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Apps</span></a>
-      <a href="https://github.com/markusbjorklund"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
-      <a href="https://www.linkedin.com/in/markus-bjorklund/"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
-      <a href="https://markusbjorklund.com/cv/"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>CV</span></a>
-      <a href="https://www.instagram.com/markus__bjorklund/"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a>
+      <a href="https://markusbjorklund.com/apps">
+        <svg viewBox="0 0 512 512" aria-hidden="true"><path d="M448 96V224H288V96H448zm0 192V416H288V288H448zM224 224H64V96H224V224zM64 288H224V416H64V288zM64 32C28.7 32 0 60.7 0 96V416c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64H64z"/></svg>
+        <span>Apps</span>
+      </a>
+      <a href="https://github.com/markusbjorklund">
+        <svg viewBox="0 0 496 512" aria-hidden="true"><path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></svg>
+        <span>GitHub</span>
+      </a>
+      <a href="https://www.linkedin.com/in/markus-bjorklund/">
+        <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/></svg>
+        <span>LinkedIn</span>
+      </a>
+      <a href="https://markusbjorklund.com/cv/">
+        <svg viewBox="0 0 384 512" aria-hidden="true"><path d="M64 0C28.7 0 0 28.7 0 64V448c0 35.3 28.7 64 64 64H320c35.3 0 64-28.7 64-64V160H256c-17.7 0-32-14.3-32-32V0H64zM256 0V128H384L256 0zM112 256H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16zm0 64H272c8.8 0 16 7.2 16 16s-7.2 16-16 16H112c-8.8 0-16-7.2-16-16s7.2-16 16-16z"/></svg>
+        <span>CV</span>
+      </a>
+      <a href="https://www.instagram.com/markus__bjorklund/">
+        <svg viewBox="0 0 448 512" aria-hidden="true"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+        <span>Instagram</span>
+      </a>
     </div>
   </main>
 
@@ -294,116 +163,9 @@
     <p>&copy; <span id="year">2026</span> Markus Björklund</p>
   </footer>
 
-  <script>
-    // Show the next drawing on every visit, and let the dots switch between them:
-    // cabin, music, home automation, film, workout, code
-    (function () {
-      const names = ["Cabin", "Music", "Home automation", "Film", "Workout", "Code"];
-      const scenes = document.querySelectorAll(".scene");
-      const dots = document.querySelector(".dots");
-
-      function show(index) {
-        scenes.forEach(function (scene, i) { scene.toggleAttribute("hidden", i !== index); });
-        [...dots.children].forEach(function (dot, i) {
-          if (i === index) dot.setAttribute("aria-current", "true");
-          else dot.removeAttribute("aria-current");
-        });
-        try { localStorage.setItem("scene", index); } catch (e) { /* storage is blocked */ }
-      }
-
-      names.forEach(function (name, i) {
-        const dot = document.createElement("button");
-        dot.type = "button";
-        dot.setAttribute("aria-label", name);
-        dot.addEventListener("click", function () { show(i); });
-        // With a mouse it is enough to point at a dot
-        dot.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(i); });
-        dots.append(dot);
-      });
-
-      let current = 0;
-      try {
-        const last = parseInt(localStorage.getItem("scene"), 10);
-        if (last >= 0) current = (last + 1) % scenes.length;
-      } catch (e) { /* storage is blocked, keep the cabin */ }
-      show(current);
-    })();
-
-    // Easter egg: the clock in the workout drawing shows the visitor's own time
-    (function () {
-      // Each digit is drawn with the segments of a digital display, 6 wide and 12 high
-      const segments = { a: "0 0h6", b: "6 0v6", c: "6 6v6", d: "0 12h6", e: "0 6v6", f: "0 0v6", g: "0 6h6" };
-      const digits = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
-      const positions = [474, 483, 499, 508];
-      const clock = document.getElementById("clock");
-
-      function draw() {
-        const now = new Date();
-        const time = String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0");
-        let path = "M494 50v.5M494 56v.5"; // the colon
-        for (let i = 0; i < 4; i++) {
-          for (const name of digits[time[i]]) {
-            path += "M" + positions[i] + " 47m" + segments[name];
-          }
-        }
-        clock.setAttribute("d", path);
-      }
-
-      draw();
-      setInterval(draw, 1000);
-    })();
-  </script>
-
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
-  <script src="js/markusbjorklunddotcom.js"></script>
-  <script>document.getElementById("age").innerHTML = getAge("1978/01/13");</script>
-  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
-
   <div id="fuse" role="status" hidden></div>
-  <script>
-    // Easter egg: click the profile picture to switch the lights on and off.
-    // Five quick clicks blow the fuse.
-    (function () {
-      const themes = {
-        light: { "--bg": "#fbf9f6", "--text": "#222222", "--text-muted": "#666666", "--border": "#e2ded8", "--card-bg": "#ffffff", "--lit": "transparent", "--on-lit": "#666666", "--night": "0" },
-        dark: { "--bg": "#151617", "--text": "#e6e4df", "--text-muted": "#99968f", "--border": "#2a2927", "--card-bg": "#1c1b1a", "--lit": "#ffc766", "--on-lit": "#151617", "--night": "1" }
-      };
-      const avatar = document.querySelector(".avatar");
-      const fuse = document.getElementById("fuse");
-      let dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
-      let clicks = 0;
-      let timer;
 
-      function setLights(isDark) {
-        dark = isDark;
-        const theme = themes[dark ? "dark" : "light"];
-        for (const name in theme) {
-          document.documentElement.style.setProperty(name, theme[name]);
-        }
-        avatar.style.filter = dark ? "grayscale(100%)" : "none";
-      }
-
-      function blowFuse() {
-        fuse.textContent = "";
-        fuse.hidden = false;
-        setTimeout(function () { fuse.textContent = "Oops. You blew a fuse."; }, 700);
-        setTimeout(function () { fuse.textContent = "Rebooting the house…"; }, 2700);
-        setTimeout(function () { fuse.hidden = true; setLights(dark); }, 4500);
-      }
-
-      avatar.addEventListener("click", function () {
-        clearTimeout(timer);
-        timer = setTimeout(function () { clicks = 0; }, 1000);
-        clicks++;
-        if (clicks === 5) {
-          clicks = 0;
-          blowFuse();
-        } else {
-          setLights(!dark);
-        }
-      });
-    })();
-  </script>
+  <script src="js/site.js"></script>
 </body>
 
 </html>

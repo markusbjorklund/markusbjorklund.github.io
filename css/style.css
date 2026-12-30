@@ -1,0 +1,295 @@
+/* ---------- Colours ---------- */
+
+/* The page follows the visitor's device. A click on the profile picture
+   sets data-theme on <html>, which wins over the device setting. */
+:root {
+  --bg: #fbf9f6;
+  --text: #222222;
+  --text-muted: #666666;
+  --border: #e2ded8;
+  --photo: none;
+  /* The drawings: what lights up, lines on top of the light, and 1 at night */
+  --lit: transparent;
+  --on-lit: #666666;
+  --night: 0;
+}
+
+:root[data-theme="dark"] {
+  --bg: #151617;
+  --text: #e6e4df;
+  --text-muted: #99968f;
+  --border: #2a2927;
+  --photo: grayscale(1);
+  --lit: #ffc766;
+  --on-lit: #151617;
+  --night: 1;
+}
+
+/* Same as above, keep the two in step */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #151617;
+    --text: #e6e4df;
+    --text-muted: #99968f;
+    --border: #2a2927;
+    --photo: grayscale(1);
+    --lit: #ffc766;
+    --on-lit: #151617;
+    --night: 1;
+  }
+}
+
+/* ---------- Page ---------- */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', sans-serif;
+  line-height: 1.7;
+  min-height: 100vh;
+  min-height: 100svh; /* the height that is visible when the browser's toolbars are showing */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 3rem 1.5rem 1.5rem;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+.container {
+  max-width: 540px;
+  width: 100%;
+  text-align: center;
+}
+
+/* The profile picture is also a light switch */
+.avatar {
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  border: 1px solid var(--border);
+  margin-bottom: 1.5rem;
+  filter: var(--photo);
+  transition: filter 0.4s ease, transform 0.15s ease;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.avatar:active {
+  transform: scale(0.96);
+}
+
+h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.25rem, calc((100vw - 3rem) / 12.4), 2.5rem); /* the longest greeting fits on one line */
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.25rem;
+  transition: opacity 0.4s ease;
+}
+
+.bio {
+  font-size: 1.05rem;
+  color: var(--text-muted);
+  margin-bottom: 2.5rem;
+}
+
+/* ---------- Icon links ---------- */
+
+.socials {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.socials a {
+  flex: 0 1 4.75rem; /* same width for all, so the icons are evenly spaced */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--text);
+  font-size: 1.35rem;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: transform 0.2s ease;
+}
+
+.socials a:hover {
+  transform: translateY(-2px);
+}
+
+.socials svg {
+  display: block;
+  height: 1em;
+  fill: currentColor;
+}
+
+.socials span {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+}
+
+.socials a:focus-visible span {
+  color: var(--text);
+}
+
+@media (hover: hover) {
+  .socials a:hover span {
+    color: var(--text);
+  }
+}
+
+/* ---------- Drawings ---------- */
+
+/* They stand on the footer line. Something in each one lights up in dark mode. */
+.scene {
+  display: block;
+  width: 100%;
+  max-width: 540px;
+  height: auto;
+  fill: none;
+  stroke: var(--text-muted);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.scene[hidden] {
+  display: none;
+}
+
+.scene .lit {
+  fill: var(--lit);
+  transition: fill 0.4s ease;
+}
+
+.scene .on-lit {
+  stroke: var(--on-lit);
+}
+
+.scene .beam {
+  fill: var(--lit);
+  fill-opacity: 0.14;
+  stroke-opacity: 0.4;
+  transition: fill 0.4s ease;
+}
+
+/* Hides the lines behind it */
+.scene .solid {
+  fill: var(--bg);
+  transition: fill 0.4s ease;
+}
+
+/* The wall tablet */
+.scene .day,
+.scene .night {
+  opacity: var(--night);
+  transition: opacity 0.4s ease;
+}
+
+.scene .day {
+  opacity: calc(1 - var(--night));
+}
+
+.scene text {
+  fill: var(--on-lit);
+  stroke: none;
+  font: 500 13px 'Inter', sans-serif;
+}
+
+/* One dot for each drawing, the current one is darker */
+.dots {
+  display: flex;
+  justify-content: center;
+}
+
+.dots button {
+  width: 20px;
+  height: 20px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.dots button::before {
+  content: "";
+  display: block;
+  width: 4px;
+  height: 4px;
+  margin: auto;
+  border-radius: 50%;
+  background: var(--text-muted);
+  opacity: 0.35;
+  transition: opacity 0.2s ease;
+}
+
+.dots button[aria-current]::before {
+  opacity: 1;
+}
+
+.dots button:focus-visible {
+  outline: 2px solid var(--text);
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  width: 100%;
+  max-width: 540px;
+  border-top: 1px solid var(--border);
+  padding-top: 0.25rem;
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+/* ---------- Blown fuse ---------- */
+
+#fuse {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background: #000;
+  color: #e6e4df;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  text-align: center;
+}
+
+#fuse[hidden] {
+  display: none;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 600px) {
+  /* Start at the top instead of in the middle */
+  body {
+    justify-content: flex-start;
+    padding-top: 2rem;
+    padding-bottom: 1rem;
+  }
+
+  .avatar {
+    width: 112px;
+    height: 112px;
+  }
+
+  .socials {
+    margin-bottom: 1.75rem;
+  }
+}
