@@ -1,0 +1,10 @@
+@import "w3.css";
+body {
+  color: #dcdcdc;
+  background-color: #151617;
+}
+
+img {
+  filter: grayscale(100%);
+  /* opacity: 0.7;*/
+}

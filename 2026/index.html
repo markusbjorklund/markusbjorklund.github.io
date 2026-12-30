@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Personal website of Markus Bjorklund</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Markus Bjorklund">
+  <meta name="description" content="Tech, coding and home automation from Jakobstad, Finland.">
+
+  <!-- Preview when the link is shared -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://markusbjorklund.com/">
+  <meta property="og:title" content="Markus Björklund">
+  <meta property="og:description" content="Tech, coding and home automation from Jakobstad, Finland.">
+  <meta property="og:image" content="https://s.gravatar.com/avatar/b4f90602a82a214c542271c9eff09ada?s=800">
+  <meta name="twitter:card" content="summary">
+
+  <!-- Browser tab and home screen icons -->
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+  <link rel="stylesheet" href="css/min.css"> 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Playfair+Display:ital,wght@0,500;1,400&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    /* Light in the drawings, only in dark mode */
+    :root { --lit: transparent; --on-lit: #666666; --night: 0; }
+    @media (prefers-color-scheme: dark) { :root { --lit: #ffc766; --on-lit: #151617; --night: 1; } }
+
+    /* Slightly heavier text, easier to read */
+    .bio { font-weight: 400; }
+
+    /* A small drawing stands on the footer line. Something in it lights up in dark mode */
+    .scene {
+      display: block;
+      width: 100%;
+      max-width: 540px;
+      height: auto;
+      fill: none;
+      stroke: var(--text-muted);
+      stroke-width: 1.2;
+      stroke-linejoin: round;
+      stroke-linecap: round;
+    }
+    .scene[hidden] { display: none; }
+    .scene .lit { fill: var(--lit); transition: fill 0.4s ease; }
+    .scene .day { opacity: calc(1 - var(--night)); transition: opacity 0.4s ease; }
+    .scene .night { opacity: var(--night); transition: opacity 0.4s ease; }
+    .scene text { fill: var(--on-lit); stroke: none; font: 500 13px 'Inter', sans-serif; }
+    .scene .on-lit { stroke: var(--on-lit); }
+    .scene .beam { fill: var(--lit); fill-opacity: 0.14; stroke-opacity: 0.4; transition: fill 0.4s ease; }
+    .scene .solid { fill: var(--bg); transition: fill 0.4s ease; }
+
+    /* Icon links with a small label underneath */
+    .socials { gap: 0; }
+    .socials a {
+      flex: 0 1 4.75rem; /* same width for all, so the icons are evenly spaced */
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.4rem;
+      line-height: 1.2;
+      text-decoration: none;
+    }
+    .socials span { font-size: 0.75rem; color: var(--text-muted); transition: color 0.2s ease; }
+    .socials a:hover { opacity: 1; }
+    @media (hover: hover) { .socials a:hover span { color: var(--text); } }
+    .socials a:focus-visible span { color: var(--text); }
+
+    /* Keep the drawing and footer close to the icons, on all screens.
+       svh is the height that is visible when the browser's toolbars are showing */
+    body { min-height: 100svh; justify-content: center; }
+    .container { margin: 0 auto; }
+    .socials { margin-bottom: 2rem; }
+    footer { padding-top: 1rem; }
+    /* On phones: start at the top instead of in the middle */
+    @media (max-width: 600px) {
+      body { justify-content: flex-start; padding-top: 2rem; }
+      .container .avatar { width: 112px; height: 112px; }
+      .socials { margin-bottom: 1.75rem; }
+    }
+
+    /* Dots under the drawing: one for each scene, the current one is darker */
+    .dots { display: flex; justify-content: center; }
+    .dots button { width: 20px; height: 20px; padding: 0; border: 0; background: none; cursor: pointer; }
+    .dots button::before {
+      content: "";
+      display: block;
+      width: 4px;
+      height: 4px;
+      margin: auto;
+      border-radius: 50%;
+      background: var(--text-muted);
+      opacity: 0.35;
+      transition: opacity 0.2s ease;
+    }
+    .dots button[aria-current]::before { opacity: 1; }
+    .dots button:focus-visible { outline: 2px solid var(--text); }
+    footer { padding-top: 0.25rem; }
+    @media (max-width: 600px) { body { padding-bottom: 1rem; } }
+
+    /* Easter egg: the profile picture is a light switch */
+    body { transition: background-color 0.4s ease, color 0.4s ease; }
+    .avatar {
+      width: 128px;
+      height: 128px;
+      margin-bottom: 1.5rem;
+      transition: filter 0.4s ease, transform 0.15s ease;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+    .avatar:active { transform: scale(0.96); }
+    #fuse {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: #000;
+      color: #e6e4df;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      text-align: center;
+    }
+    #fuse[hidden] { display: none; }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+    <img class="avatar" src="https://s.gravatar.com/avatar/b4f90602a82a214c542271c9eff09ada?s=460"
+      alt="Markus Björklund">
+    <h1 id="greeting" style="font-size: clamp(1.25rem, calc((100vw - 3rem) / 12.4), 2.5rem); transition: opacity 0.4s ease;">Hello, I'm Markus.</h1>
+    <script>
+      (function () {
+        const showTime = 2000; // how long each language is shown (ms)
+        const fadeTime = 400;  // should match the transition time on the h1 (ms)
+        // Greetings by the visitor's local time: Swedish, Finnish, English (the last one stays)
+        const morning = ["God morgon, jag är Markus.", "Huomenta, olen Markus.", "Good morning, I'm Markus."];
+        const day = ["Hej, jag är Markus.", "Moi, olen Markus.", "Hello, I'm Markus."];
+        const evening = ["God kväll, jag är Markus.", "Hyvää iltaa, olen Markus.", "Good evening, I'm Markus."];
+        const night = ["Vaken än? Jag är Markus.", "Vielä hereillä? Olen Markus.", "Still up? I'm Markus."];
+
+        const hour = new Date().getHours();
+        let greetings = night;                            // 23-05
+        if (hour >= 5 && hour < 10) greetings = morning;  // 05-10
+        else if (hour >= 10 && hour < 17) greetings = day; // 10-17
+        else if (hour >= 17 && hour < 23) greetings = evening; // 17-23
+
+        const languages = ["sv", "fi", "en"];
+        const heading = document.getElementById("greeting");
+        let current = 0;
+
+        function show() {
+          heading.lang = languages[current];
+          heading.textContent = greetings[current];
+          heading.style.opacity = 1;
+          if (current < greetings.length - 1) {
+            setTimeout(next, showTime);
+          }
+        }
+
+        function next() {
+          heading.style.opacity = 0;
+          current++;
+          setTimeout(show, fadeTime);
+        }
+
+        show();
+      })();
+    </script>
+    <p class="bio">
+      I am <span id="age"></span> years old, live in Jakobstad, and have a soft spot for tech and coding. If something
+      at home can be automated, I'll probably try. To unplug, I head to my waterside cabin in Maxmo, put on some music or
+      a movie, or get a workout in.
+    </p>
+    <div class="socials">
+      <a href="https://markusbjorklund.com/apps"><i class="fa-solid fa-table-cells-large" aria-hidden="true"></i><span>Apps</span></a>
+      <a href="https://github.com/markusbjorklund"><i class="fa-brands fa-github" aria-hidden="true"></i><span>GitHub</span></a>
+      <a href="https://www.linkedin.com/in/markus-bjorklund/"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i><span>LinkedIn</span></a>
+      <a href="https://markusbjorklund.com/cv/"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>CV</span></a>
+      <a href="https://www.instagram.com/markus__bjorklund/"><i class="fa-brands fa-instagram" aria-hidden="true"></i><span>Instagram</span></a>
+    </div>
+  </main>
+
+  <svg class="scene" viewBox="107 0 540 120" aria-hidden="true">
+    <!-- Trees, reeds and the rock -->
+    <path class="solid" d="M272 119V111.2M272 22L261.3 51.1H267.1L256.5 80.2H264.2L252.6 111.2H291.4L279.8 80.2H287.5L276.9 51.1H282.7Z"/>
+    <path class="solid" d="M522 119V112.2M522 34L512.6 59.5H517.8L508.4 85.0H515.2L505.0 112.2H539.0L528.8 85.0H535.6L526.2 59.5H531.4Z"/>
+    <path class="solid" d="M482.5 119V36M485.5 119V36M482.5 104h2M485.5 92h-2M482.5 82h2M481 62c-9 0-10-9-6-14-5-6-3-14 2-16-1-9 3-17 7-18 4 1 8 9 7 18 5 2 7 10 2 16 4 5 3 14-6 14"/>
+    <path class="solid" d="M500.5 119V56M503.5 119V56M500.5 104h2M503.5 92h-2M500.5 82h2M499 82c-9 0-10-9-6-14-5-6-3-14 2-16-1-9 3-17 7-18 4 1 8 9 7 18 5 2 7 10 2 16 4 5 3 14-6 14"/>
+    <path d="M214 119Q215 113 220 97M220 97q3 3 1 9M221 119Q222 102 229 86M229 86q3 3 1 9M228 119Q229 108 235 92M235 92q3 3 1 9M235 119Q236 98 244 82M244 82q3 3 1 9M242 119Q243 110 249 94M249 94q3 3 1 9"/>
+    <path d="M462 119c1-8 5-12 10-12 4 0 7 5 9 12"/>
+    <!-- Roof, chimneys and walls -->
+    <path d="M289 60l8-14h156l10 14v4H289zM289 60h174M369 46V36h5v10M381 46V38h5v8"/>
+    <path d="M299 64v41M449 64v41"/>
+    <!-- Window, lit in dark mode, and the lantern -->
+    <path class="lit" d="M311 71h40v20h-40z"/>
+    <path d="M357 76h4v7h-4z"/>
+    <!-- Doors -->
+    <path d="M368 105V71h22v34M408 105V71h22v34M372 89h3M412 89h3"/>
+    <!-- Terrace with steps -->
+    <path d="M296 105h162v4H296zM302 109v10M402 109v10M452 109v10M340 109v10M364 109v10M340 114h24"/>
+    <!-- Two chairs, a table and the grill -->
+    <path class="solid" d="M308 91c5-3 13 3 13 9-6 2-14-3-13-9zM354 91c-5-3-13 3-13 9 6 2 14-3 13-9z"/>
+    <path d="M313 100l-2 5M319 100l2 5M343 100l-2 5M349 100l2 5M327 98h8M331 98v7M435 92h10c0 4-2 6-5 6s-5-2-5-6zM437 97l-2 8M443 97l2 8"/>
+  </svg>
+
+  <svg class="scene" viewBox="101 0 540 120" aria-hidden="true" hidden>
+    <!-- Music: CDs, stereo and guitar -->
+    <path d="M246 103v-8h3v8M251 103v-10h3v10M256 103v-8h3v8M261 103v-9h3v9M266 103v-7h3v7M241 103h34v16h-34zM241 111h34"/>
+    <path d="M290 50h32v66h-32zM294 116v3M318 116v3M418 50h32v66h-32zM422 116v3M446 116v3"/>
+    <circle cx="306" cy="66" r="6"/><circle cx="306" cy="93" r="12"/><circle cx="306" cy="93" r="4"/>
+    <circle cx="434" cy="66" r="6"/><circle cx="434" cy="93" r="12"/><circle cx="434" cy="93" r="4"/>
+    <path d="M330 90h80v23h-80zM335 113v6M405 113v6M338 95V109M343 97V109M348 95V109M353 95V109M358 98V109M363 95V109M368 96V109M373 95V109M378 97V109M383 95V109M388 95V109M393 98V109M398 95V109M403 96V109"/>
+    <path d="M338 58h64v12h-64zM344 64h26M390 64h5M336 70h68v20h-68z"/>
+    <path class="lit" d="M342 75h38v10h-38z"/>
+    <path class="on-lit" d="M347 82l4-4M366 82l3-5M361 75v10"/>
+    <circle cx="393" cy="80" r="5"/><path d="M393 80l3-3"/>
+    <path d="M486 72c8-1 12 3 12 8 0 5-3 6-3 9 0 3 6 6 6 14 0 9-7 13-15 13s-15-4-15-13c0-8 6-11 6-14 0-3-3-4-3-9 0-5 4-9 12-8zM484 72V32M488 72V32M482.5 32h7l1-12h-9zM480 104h12M476 114l-4 5M496 114l4 5"/>
+    <circle cx="486" cy="88" r="4"/>
+  </svg>
+
+  <svg class="scene" viewBox="-48 0 540 120" aria-hidden="true" hidden>
+    <!-- Home automation: the wall tablet shows home or night mode, and in the dark the floor lamp is dimmed -->
+    <path d="M191 17h94a4 4 0 0 1 4 4v56a4 4 0 0 1-4 4h-94a4 4 0 0 1-4-4V21a4 4 0 0 1 4-4zM191.5 49v.5"/>
+    <path class="lit" d="M196 22h84v54h-84z"/>
+    <g class="day">
+      <circle cx="238" cy="40" r="5"/>
+      <path d="M238 31.5v-2M238 50.5v-2M229.5 40h-2M248.5 40h-2M232 34l-1.4-1.4M245.4 47.4L244 46M244 34l1.4-1.4M230.6 47.4L232 46"/>
+      <text x="238" y="66" text-anchor="middle">Hemma</text>
+    </g>
+    <g class="night">
+      <path class="on-lit" d="M237 29a9 9 0 1 0 9 12.5 8 8 0 0 1-9-12.5z"/>
+      <text x="238" y="66" text-anchor="middle">Nattläge</text>
+    </g>
+    <path d="M176 98h124v15H176zM238 98v15M203 105.5h8M265 105.5h8M184 113v6M292 113v6"/>
+    <path d="M188 91h22c0 4-4 7-8 7h-6c-4 0-8-3-8-7z"/>
+    <path d="M308 56h10v14h-10zM313 60v6"/>
+    <path class="beam" stroke="none" d="M127 50h34l13 69h-60z"/>
+    <path class="lit" fill-opacity="0.6" d="M135 30h18l8 20h-34z"/>
+    <path d="M144 50v69M134 119h20M149 50v9"/>
+  </svg>
+
+  <svg class="scene" viewBox="123 0 540 120" aria-hidden="true" hidden>
+    <!-- Film: projector, popcorn and screen -->
+    <path class="beam" d="M314 80L424 34V98L314 85z"/>
+    <path class="lit" fill-opacity="0.6" d="M424 34h104v64H424z"/>
+    <path d="M419 28h114v6H419zM476 98v13M476 111l-16 8M476 111l16 8"/>
+    <path d="M256 97h66v4h-66zM262 101l-4 18M316 101l4 18M266 72h38v25h-38zM304 78h10v9h-10zM272 78h12M272 83h12"/>
+    <circle cx="268" cy="53" r="15"/><circle cx="268" cy="53" r="3"/><circle cx="268" cy="45" r="2.5"/><circle cx="261" cy="57" r="2.5"/><circle cx="275" cy="57" r="2.5"/>
+    <circle cx="299" cy="56" r="12"/><circle cx="299" cy="56" r="2.5"/><path d="M276 66l3 6M296 68v4"/>
+    <path d="M344 101h20l-3 18h-14zM351 101l1 18M357 101l-1 18"/>
+    <path class="solid" d="M344 101c-3-4 1-7 4-5 0-5 6-6 8-2 3-3 8 0 6 3 4 0 4 4 2 4z"/>
+    <path d="M382 105h26v14h-26zM382 105l-1-5 25-5 1 5zM388 99l3 5M396 97l3 5"/>
+  </svg>
+
+  <svg class="scene" viewBox="111 0 540 120" aria-hidden="true" hidden>
+    <!-- Workout: punching bag, rack with bench, clock and weights -->
+    <path d="M236 119h34M246 119V28h30v9M246 40l12-12M270 42l6-5 6 5M269 42h14v46c0 4-14 4-14 0zM269 52h14M269 78h14"/>
+    <path d="M336 119V24h5v95M409 119V24h5v95M341 28h68M341 33h68M328 119h21M401 119h21"/>
+    <path class="solid" d="M302 57h146v3H302zM310 40h6v37h-6zM317 45h5v27h-5zM434 40h6v37h-6zM428 45h5v27h-5z"/>
+    <path d="M348 92h54v5h-54zM356 97v22M394 97v22M351 119h10M389 119h10"/>
+    <path class="lit" d="M468 42h52v22h-52z"/>
+    <path id="clock" class="on-lit" d="M475 47h6v12h-6zM486 47v12M494 50v.5M494 56v.5M499 47v6h6M505 47v12M515 47h-6v6h6v6h-6"/>
+    <path d="M463 101c-6 4-6 13-1 18h16c5-5 5-14-1-18zM464 101l-3-8c0-5 20-5 20 0l-3 8M468 101l-2-6c0-2 10-2 10 0l-2 6"/>
+    <path d="M494 107h5v12h-5zM499 109h4v8h-4zM503 112h14v2h-14zM517 109h4v8h-4zM521 107h5v12h-5z"/>
+  </svg>
+
+  <svg class="scene" viewBox="113 0 540 120" aria-hidden="true" hidden>
+    <!-- Code: plant, desk with screen, chair and home server -->
+    <path d="M248 104h20l-3 15h-14zM258 104V78M258 98c-10 0-14-6-14-13 8 0 14 5 14 13zM258 92c9 0 13-6 13-13-8 0-13 5-13 13zM258 80c-5-4-5-11 0-16 5 5 5 12 0 16z"/>
+    <path d="M292 84h164v4H292zM300 88v31M448 88v31M408 88v22h40M408 99h40M426 93.5h4M426 104.5h4"/>
+    <path d="M330 30h70v44h-70zM361 74v8M369 74v8M352 84v-2h26v2"/>
+    <path class="lit" d="M334 34h62v36h-62z"/>
+    <path class="on-lit" d="M339 40h14M344 46h24M372 46h8M344 52h10M358 52h22M344 58h18M339 64h10"/>
+    <path d="M306 84v-10h10v10M316 76c5 0 5 6 0 6M418 84h18M427 84V62l12-12M434 45l11 10-3 3c-4 0-12-7-11-10z"/>
+    <path class="solid" d="M341 80c0-4 28-4 28 0v16h-28zM338 100h34v4h-34zM355 96v4M355 104v9M355 113l-12 6M355 113l12 6"/>
+    <path d="M480 52h42v64h-42zM485 116v3M517 116v3M485 58h32v10h-32zM485 72h32v10h-32zM485 86h32v10h-32zM485 100h32v10h-32zM489 63h14M489 77h14M489 91h14M489 105h14M512 63v.5M512 77v.5M512 91v.5M512 105v.5"/>
+  </svg>
+
+
+  <footer>
+    <div class="dots" role="group" aria-label="Drawings"></div>
+    <p>&copy; <span id="year">2026</span> Markus Björklund</p>
+  </footer>
+
+  <script>
+    // Show the next drawing on every visit, and let the dots switch between them:
+    // cabin, music, home automation, film, workout, code
+    (function () {
+      const names = ["Cabin", "Music", "Home automation", "Film", "Workout", "Code"];
+      const scenes = document.querySelectorAll(".scene");
+      const dots = document.querySelector(".dots");
+
+      function show(index) {
+        scenes.forEach(function (scene, i) { scene.toggleAttribute("hidden", i !== index); });
+        [...dots.children].forEach(function (dot, i) {
+          if (i === index) dot.setAttribute("aria-current", "true");
+          else dot.removeAttribute("aria-current");
+        });
+        try { localStorage.setItem("scene", index); } catch (e) { /* storage is blocked */ }
+      }
+
+      names.forEach(function (name, i) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.setAttribute("aria-label", name);
+        dot.addEventListener("click", function () { show(i); });
+        // With a mouse it is enough to point at a dot
+        dot.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") show(i); });
+        dots.append(dot);
+      });
+
+      let current = 0;
+      try {
+        const last = parseInt(localStorage.getItem("scene"), 10);
+        if (last >= 0) current = (last + 1) % scenes.length;
+      } catch (e) { /* storage is blocked, keep the cabin */ }
+      show(current);
+    })();
+
+    // Easter egg: the clock in the workout drawing shows the visitor's own time
+    (function () {
+      // Each digit is drawn with the segments of a digital display, 6 wide and 12 high
+      const segments = { a: "0 0h6", b: "6 0v6", c: "6 6v6", d: "0 12h6", e: "0 6v6", f: "0 0v6", g: "0 6h6" };
+      const digits = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
+      const positions = [474, 483, 499, 508];
+      const clock = document.getElementById("clock");
+
+      function draw() {
+        const now = new Date();
+        const time = String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0");
+        let path = "M494 50v.5M494 56v.5"; // the colon
+        for (let i = 0; i < 4; i++) {
+          for (const name of digits[time[i]]) {
+            path += "M" + positions[i] + " 47m" + segments[name];
+          }
+        }
+        clock.setAttribute("d", path);
+      }
+
+      draw();
+      setInterval(draw, 1000);
+    })();
+  </script>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script>
+  <script src="js/markusbjorklunddotcom.js"></script>
+  <script>document.getElementById("age").innerHTML = getAge("1978/01/13");</script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+
+  <div id="fuse" role="status" hidden></div>
+  <script>
+    // Easter egg: click the profile picture to switch the lights on and off.
+    // Five quick clicks blow the fuse.
+    (function () {
+      const themes = {
+        light: { "--bg": "#fbf9f6", "--text": "#222222", "--text-muted": "#666666", "--border": "#e2ded8", "--card-bg": "#ffffff", "--lit": "transparent", "--on-lit": "#666666", "--night": "0" },
+        dark: { "--bg": "#151617", "--text": "#e6e4df", "--text-muted": "#99968f", "--border": "#2a2927", "--card-bg": "#1c1b1a", "--lit": "#ffc766", "--on-lit": "#151617", "--night": "1" }
+      };
+      const avatar = document.querySelector(".avatar");
+      const fuse = document.getElementById("fuse");
+      let dark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+      let clicks = 0;
+      let timer;
+
+      function setLights(isDark) {
+        dark = isDark;
+        const theme = themes[dark ? "dark" : "light"];
+        for (const name in theme) {
+          document.documentElement.style.setProperty(name, theme[name]);
+        }
+        avatar.style.filter = dark ? "grayscale(100%)" : "none";
+      }
+
+      function blowFuse() {
+        fuse.textContent = "";
+        fuse.hidden = false;
+        setTimeout(function () { fuse.textContent = "Oops. You blew a fuse."; }, 700);
+        setTimeout(function () { fuse.textContent = "Rebooting the house…"; }, 2700);
+        setTimeout(function () { fuse.hidden = true; setLights(dark); }, 4500);
+      }
+
+      avatar.addEventListener("click", function () {
+        clearTimeout(timer);
+        timer = setTimeout(function () { clicks = 0; }, 1000);
+        clicks++;
+        if (clicks === 5) {
+          clicks = 0;
+          blowFuse();
+        } else {
+          setLights(!dark);
+        }
+      });
+    })();
+  </script>
+</body>
+
+</html>
