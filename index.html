@@ -28,15 +28,15 @@
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   <style>
-    /* Light in the cabin windows, only in dark mode */
-    :root { --window: transparent; }
-    @media (prefers-color-scheme: dark) { :root { --window: #ffc766; } }
+    /* Light in the drawings, only in dark mode */
+    :root { --lit: transparent; --on-lit: #666666; }
+    @media (prefers-color-scheme: dark) { :root { --lit: #ffc766; --on-lit: #151617; } }
 
     /* Slightly heavier text, easier to read */
     .bio { font-weight: 400; }
 
-    /* The cabin stands on the footer line. Its windows light up in dark mode */
-    .cabin {
+    /* A small drawing stands on the footer line. Something in it lights up in dark mode */
+    .scene {
       display: block;
       width: 100%;
       max-width: 540px;
@@ -47,8 +47,11 @@
       stroke-linejoin: round;
       stroke-linecap: round;
     }
-    .cabin .window { fill: var(--window); transition: fill 0.4s ease; }
-    .cabin .solid { fill: var(--bg); transition: fill 0.4s ease; }
+    .scene[hidden] { display: none; }
+    .scene .lit { fill: var(--lit); transition: fill 0.4s ease; }
+    .scene .on-lit { stroke: var(--on-lit); }
+    .scene .beam { fill: var(--lit); fill-opacity: 0.14; stroke-opacity: 0.4; transition: fill 0.4s ease; }
+    .scene .solid { fill: var(--bg); transition: fill 0.4s ease; }
 
     /* Icon links with a small label underneath */
     .socials { gap: 0; }
@@ -151,7 +154,7 @@
     </div>
   </main>
 
-  <svg class="cabin" viewBox="0 0 540 120" aria-hidden="true">
+  <svg class="scene" viewBox="0 0 540 120" aria-hidden="true">
     <!-- Trees, reeds and the rock -->
     <path class="solid" d="M272 119V111.2M272 22L261.3 51.1H267.1L256.5 80.2H264.2L252.6 111.2H291.4L279.8 80.2H287.5L276.9 51.1H282.7Z"/>
     <path class="solid" d="M522 119V112.2M522 34L512.6 59.5H517.8L508.4 85.0H515.2L505.0 112.2H539.0L528.8 85.0H535.6L526.2 59.5H531.4Z"/>
@@ -162,8 +165,9 @@
     <!-- Roof, chimneys and walls -->
     <path d="M289 60l8-14h156l10 14v4H289zM289 60h174M369 46V36h5v10M381 46V38h5v8"/>
     <path d="M299 64v41M449 64v41"/>
-    <!-- Window and lantern, lit in dark mode -->
-    <path class="window" d="M311 71h40v20h-40zM357 76h4v7h-4z"/>
+    <!-- Window, lit in dark mode, and the lantern -->
+    <path class="lit" d="M311 71h40v20h-40z"/>
+    <path d="M357 76h4v7h-4z"/>
     <!-- Doors -->
     <path d="M368 105V71h22v34M408 105V71h22v34M372 89h3M412 89h3"/>
     <!-- Terrace with steps -->
@@ -172,6 +176,96 @@
     <path class="solid" d="M308 91c5-3 13 3 13 9-6 2-14-3-13-9zM354 91c-5-3-13 3-13 9 6 2 14-3 13-9z"/>
     <path d="M313 100l-2 5M319 100l2 5M343 100l-2 5M349 100l2 5M327 98h8M331 98v7M435 92h10c0 4-2 6-5 6s-5-2-5-6zM437 97l-2 8M443 97l2 8"/>
   </svg>
+
+  <svg class="scene" viewBox="0 0 540 120" aria-hidden="true" hidden>
+    <!-- Music: CDs, stereo and guitar -->
+    <path d="M246 103v-8h3v8M251 103v-10h3v10M256 103v-8h3v8M261 103v-9h3v9M266 103v-7h3v7M241 103h34v16h-34zM241 111h34"/>
+    <path d="M290 50h32v66h-32zM294 116v3M318 116v3M418 50h32v66h-32zM422 116v3M446 116v3"/>
+    <circle cx="306" cy="66" r="6"/><circle cx="306" cy="93" r="12"/><circle cx="306" cy="93" r="4"/>
+    <circle cx="434" cy="66" r="6"/><circle cx="434" cy="93" r="12"/><circle cx="434" cy="93" r="4"/>
+    <path d="M330 90h80v23h-80zM335 113v6M405 113v6M338 95V109M343 97V109M348 95V109M353 95V109M358 98V109M363 95V109M368 96V109M373 95V109M378 97V109M383 95V109M388 95V109M393 98V109M398 95V109M403 96V109"/>
+    <path d="M338 58h64v12h-64zM344 64h26M390 64h5M336 70h68v20h-68z"/>
+    <path class="lit" d="M342 75h38v10h-38z"/>
+    <path class="on-lit" d="M347 82l4-4M366 82l3-5M361 75v10"/>
+    <circle cx="393" cy="80" r="5"/><path d="M393 80l3-3"/>
+    <path d="M486 72c8-1 12 3 12 8 0 5-3 6-3 9 0 3 6 6 6 14 0 9-7 13-15 13s-15-4-15-13c0-8 6-11 6-14 0-3-3-4-3-9 0-5 4-9 12-8zM484 72V32M488 72V32M482.5 32h7l1-12h-9zM480 104h12M476 114l-4 5M496 114l4 5"/>
+    <circle cx="486" cy="88" r="4"/>
+  </svg>
+
+  <svg class="scene" viewBox="0 0 540 120" aria-hidden="true" hidden>
+    <!-- Film: projector, popcorn and screen -->
+    <path class="beam" d="M314 80L424 34V98L314 85z"/>
+    <path class="lit" fill-opacity="0.6" d="M424 34h104v64H424z"/>
+    <path d="M419 28h114v6H419zM476 98v13M476 111l-16 8M476 111l16 8"/>
+    <path d="M256 97h66v4h-66zM262 101l-4 18M316 101l4 18M266 72h38v25h-38zM304 78h10v9h-10zM272 78h12M272 83h12"/>
+    <circle cx="268" cy="53" r="15"/><circle cx="268" cy="53" r="3"/><circle cx="268" cy="45" r="2.5"/><circle cx="261" cy="57" r="2.5"/><circle cx="275" cy="57" r="2.5"/>
+    <circle cx="299" cy="56" r="12"/><circle cx="299" cy="56" r="2.5"/><path d="M276 66l3 6M296 68v4"/>
+    <path d="M344 101h20l-3 18h-14zM351 101l1 18M357 101l-1 18"/>
+    <path class="solid" d="M344 101c-3-4 1-7 4-5 0-5 6-6 8-2 3-3 8 0 6 3 4 0 4 4 2 4z"/>
+    <path d="M382 105h26v14h-26zM382 105l-1-5 25-5 1 5zM388 99l3 5M396 97l3 5"/>
+  </svg>
+
+  <svg class="scene" viewBox="0 0 540 120" aria-hidden="true" hidden>
+    <!-- Workout: punching bag, rack with bench, clock and weights -->
+    <path d="M236 119h34M246 119V28h30v9M246 40l12-12M270 42l6-5 6 5M269 42h14v46c0 4-14 4-14 0zM269 52h14M269 78h14"/>
+    <path d="M336 119V24h5v95M409 119V24h5v95M341 28h68M341 33h68M328 119h21M401 119h21"/>
+    <path class="solid" d="M302 57h146v3H302zM310 40h6v37h-6zM317 45h5v27h-5zM434 40h6v37h-6zM428 45h5v27h-5z"/>
+    <path d="M348 92h54v5h-54zM356 97v22M394 97v22M351 119h10M389 119h10"/>
+    <path class="lit" d="M468 42h52v22h-52z"/>
+    <path id="clock" class="on-lit" d="M475 47h6v12h-6zM486 47v12M494 50v.5M494 56v.5M499 47v6h6M505 47v12M515 47h-6v6h6v6h-6"/>
+    <path d="M463 101c-6 4-6 13-1 18h16c5-5 5-14-1-18zM464 101l-3-8c0-5 20-5 20 0l-3 8M468 101l-2-6c0-2 10-2 10 0l-2 6"/>
+    <path d="M494 107h5v12h-5zM499 109h4v8h-4zM503 112h14v2h-14zM517 109h4v8h-4zM521 107h5v12h-5z"/>
+  </svg>
+
+  <svg class="scene" viewBox="0 0 540 120" aria-hidden="true" hidden>
+    <!-- Code: plant, desk with screen, chair and home server -->
+    <path d="M248 104h20l-3 15h-14zM258 104V78M258 98c-10 0-14-6-14-13 8 0 14 5 14 13zM258 92c9 0 13-6 13-13-8 0-13 5-13 13zM258 80c-5-4-5-11 0-16 5 5 5 12 0 16z"/>
+    <path d="M292 84h164v4H292zM300 88v31M448 88v31M408 88v22h40M408 99h40M426 93.5h4M426 104.5h4"/>
+    <path d="M330 30h70v44h-70zM361 74v8M369 74v8M352 84v-2h26v2"/>
+    <path class="lit" d="M334 34h62v36h-62z"/>
+    <path class="on-lit" d="M339 40h14M344 46h24M372 46h8M344 52h10M358 52h22M344 58h18M339 64h10"/>
+    <path d="M306 84v-10h10v10M316 76c5 0 5 6 0 6M418 84h18M427 84V62l12-12M434 45l11 10-3 3c-4 0-12-7-11-10z"/>
+    <path class="solid" d="M341 80c0-4 28-4 28 0v16h-28zM338 100h34v4h-34zM355 96v4M355 104v9M355 113l-12 6M355 113l12 6"/>
+    <path d="M480 52h42v64h-42zM485 116v3M517 116v3M485 58h32v10h-32zM485 72h32v10h-32zM485 86h32v10h-32zM485 100h32v10h-32zM489 63h14M489 77h14M489 91h14M489 105h14M512 63v.5M512 77v.5M512 91v.5M512 105v.5"/>
+  </svg>
+
+  <script>
+    // Show the next drawing on every visit: cabin, music, film, workout, code
+    (function () {
+      const scenes = document.querySelectorAll(".scene");
+      let current = 0;
+      try {
+        const last = parseInt(localStorage.getItem("scene"), 10);
+        if (last >= 0) current = (last + 1) % scenes.length;
+        localStorage.setItem("scene", current);
+      } catch (e) { /* storage is blocked, keep the cabin */ }
+      scenes.forEach(function (scene, i) { scene.toggleAttribute("hidden", i !== current); });
+    })();
+
+    // Easter egg: the clock in the workout drawing shows the visitor's own time
+    (function () {
+      // Each digit is drawn with the segments of a digital display, 6 wide and 12 high
+      const segments = { a: "0 0h6", b: "6 0v6", c: "6 6v6", d: "0 12h6", e: "0 6v6", f: "0 0v6", g: "0 6h6" };
+      const digits = ["abcdef", "bc", "abged", "abgcd", "fgbc", "afgcd", "afgedc", "abc", "abcdefg", "abcdfg"];
+      const positions = [474, 483, 499, 508];
+      const clock = document.getElementById("clock");
+
+      function draw() {
+        const now = new Date();
+        const time = String(now.getHours()).padStart(2, "0") + String(now.getMinutes()).padStart(2, "0");
+        let path = "M494 50v.5M494 56v.5"; // the colon
+        for (let i = 0; i < 4; i++) {
+          for (const name of digits[time[i]]) {
+            path += "M" + positions[i] + " 47m" + segments[name];
+          }
+        }
+        clock.setAttribute("d", path);
+      }
+
+      draw();
+      setInterval(draw, 1000);
+    })();
+  </script>
 
   <footer>
     <p>&copy; <span id="year">2026</span> Markus Björklund</p>
@@ -188,8 +282,8 @@
     // Five quick clicks blow the fuse.
     (function () {
       const themes = {
-        light: { "--bg": "#fbf9f6", "--text": "#222222", "--text-muted": "#666666", "--border": "#e2ded8", "--card-bg": "#ffffff", "--window": "transparent" },
-        dark: { "--bg": "#151617", "--text": "#e6e4df", "--text-muted": "#99968f", "--border": "#2a2927", "--card-bg": "#1c1b1a", "--window": "#ffc766" }
+        light: { "--bg": "#fbf9f6", "--text": "#222222", "--text-muted": "#666666", "--border": "#e2ded8", "--card-bg": "#ffffff", "--lit": "transparent", "--on-lit": "#666666" },
+        dark: { "--bg": "#151617", "--text": "#e6e4df", "--text-muted": "#99968f", "--border": "#2a2927", "--card-bg": "#1c1b1a", "--lit": "#ffc766", "--on-lit": "#151617" }
       };
       const avatar = document.querySelector(".avatar");
       const fuse = document.getElementById("fuse");
